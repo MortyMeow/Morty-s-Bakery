@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My OCs</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f13;
+      color: #e8e8e8;
+      padding: 20px 16px 60px;
+      line-height: 1.5;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: #999;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1a1a22;
+      border: 1px solid #2a2a35;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      background: #111;
+      display: block;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .tag {
+      background: #2a2a3a;
+      color: #b8b8d0;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .bio {
+      color: #bbb;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .info {
+      font-size: 0.9rem;
+    }
+    .info div {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .info strong {
+      color: #888;
+      min-width: 85px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #555;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Original Characters</h1>
+    <p>A place for me and my friends</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- Character 1 -->
+    <article class="card">
+      <img class="card-img" src="https://via.placeholder.com/400x400/1a1a22/666?text=Character" alt="Character">
+      <div class="card-body">
+        <h2>Character Name</h2>
+        <div class="tags">
+          <span class="tag">Species</span>
+          <span class="tag">Pronouns</span>
+        </div>
+        <p class="bio">
+          Short description of the character goes here.
+        </p>
+        <div class="info">
+          <div><strong>Age</strong> <span>—</span></div>
+          <div><strong>Status</strong> <span>Alive</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Character 2 (copy this whole block to add more) -->
+    <article class="card">
+      <img class="card-img" src="https://via.placeholder.com/400x400/1a1a22/666?text=Character" alt="Character">
+      <div class="card-body">
+        <h2>Second Character</h2>
+        <div class="tags">
+          <span class="tag">Species</span>
+          <span class="tag">Pronouns</span>
+        </div>
+        <p class="bio">
+          Another short description.
+        </p>
+        <div class="info">
+          <div><strong>Age</strong> <span>—</span></div>
+          <div><strong>Status</strong> <span>—</span></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    Made for friends · 2026
+  </footer>
+
+</body>
+</html>
