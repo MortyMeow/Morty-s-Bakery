@@ -465,26 +465,51 @@
     function openDetail(id) {
       const c = characters.find(item => item.id === id);
       if (!c) return;
-      const tagsHtml = (c.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-      document.getElementById("detailModal").innerHTML = `
-        <div class="modal-top">
-          <h2 style="font-family: 'Fredoka', sans-serif;">${escapeHtml(c.name)}</h2>
-          <button class="close-btn" type="button" onclick="closeModal('detailBackdrop')">✕</button>
-        </div>
-        <img class="modal-img" src="${escapeAttr(normalizeImagePath(c.image))}" alt="${escapeAttr(c.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
-        <div class="treat-badge">${escapeHtml(c.treatCategory || "Treat")}: ${escapeHtml(c.treat || "—")}</div>
-        <div class="tags">${tagsHtml}</div>
-        <p style="margin-bottom: 12px; line-height: 1.55;">${escapeHtml(c.bio || "")}</p>
-        <p><strong>Creator:</strong> ${escapeHtml(c.owner || "MortyMeow")}</p>
-        ${c.story && String(c.story).trim().toLowerCase() !== "main" ? `<p><strong>Story:</strong> ${escapeHtml(c.story)}</p>` : ""}
-        <p><strong>Age:</strong> ${escapeHtml(c.age || "—")} · <strong>Status:</strong> ${escapeHtml(c.status || "—")}</p>
-      `;
-      document.getElementById("detailBackdrop").classList.add("open");
+      const tags = c.tags || [];
+      let tagsHtml = "";
+      for (let i = 0; i < tags.length; i++) {
+        tagsHtml += '<span class="tag">' + escapeHtml(tags[i]) + "</span>";
+      }
+      const extras = Array.isArray(c.extra) ? c.extra : [];
+      let extraHtml = "";
+      for (let i = 0; i < extras.length; i++) {
+        const item = extras[i] || {};
+        if (!item.label && !item.value) continue;
+        extraHtml += '<p class="info-row"><span class="info-label">' + escapeHtml(item.label || "Note") + ":</span> " + escapeHtml(item.value || "") + "</p>";
+      }
+      let html = "";
+      html += '<div class="modal-top">';
+      html += "<h2 style=\"font-family: Fredoka, sans-serif;\">" + escapeHtml(c.name) + "</h2>";
+      html += "<button class=\"close-btn\" type=\"button\" onclick=\"closeModal('detailBackdrop')\">✕</button>";
+      html += "</div>";
+      html += '<img class="detail-hero" src="' + escapeAttr(normalizeImagePath(c.image)) + '" alt="' + escapeAttr(c.name) + '" />';
+      html += '<div class="treat-badge">' + escapeHtml(c.treatCategory || "Treat") + ": " + escapeHtml(c.treat || "—") + "</div>";
+      html += '<div class="tags">' + tagsHtml + "</div>";
+      html += '<p class="info-row">' + escapeHtml(c.bio || "") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Creator:</span> ' + escapeHtml(c.owner || "MortyMeow") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Story:</span> ' + escapeHtml(c.story || "—") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Age:</span> ' + escapeHtml(c.age || "—") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Status:</span> ' + escapeHtml(c.status || "—") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Affiliation:</span> ' + escapeHtml(c.affiliation || "—") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Likes:</span> ' + escapeHtml(c.likes || "—") + "</p>";
+      html += '<p class="info-row"><span class="info-label">Dislikes:</span> ' + escapeHtml(c.dislikes || "—") + "</p>";
+      html += extraHtml;
+      document.getElementById("detailModal").innerHTML = html;
+      document.getElementById("detailBackdrop").classList.add("open", "page-view");
     }
 
     function generateJson() {
       const name = document.getElementById("gName").value.trim() || "New OC";
       const story = document.getElementById("gStory").value.trim();
+      const extraLines = document.getElementById("gExtra").value.split("\n");
+      const extra = [];
+      for (let i = 0; i < extraLines.length; i++) {
+        const line = extraLines[i].trim();
+        if (!line) continue;
+        const cut = line.indexOf(":");
+        if (cut === -1) extra.push({ label: "Note", value: line });
+        else extra.push({ label: line.slice(0, cut).trim(), value: line.slice(cut + 1).trim() });
+      }
       const entry = {
         id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4),
         name,
@@ -495,9 +520,12 @@
         image: normalizeImagePath(document.getElementById("gImage").value.trim() || "./images/KofiOG.png"),
         tags: document.getElementById("gTags").value.split(",").map(s => s.trim()).filter(Boolean),
         bio: document.getElementById("gBio").value.trim() || "",
-        age: "—",
-        status: "Alive",
-        affiliation: story || "—"
+        age: document.getElementById("gAge").value.trim() || "—",
+        status: document.getElementById("gStatus").value.trim() || "Alive",
+        affiliation: story || "—",
+        likes: document.getElementById("gLikes").value.trim() || "",
+        dislikes: document.getElementById("gDislikes").value.trim() || "",
+        extra
       };
 
      characters.push(entry);
