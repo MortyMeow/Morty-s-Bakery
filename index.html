@@ -30,9 +30,12 @@
       background-color: var(--vanilla);
       background-image: repeating-linear-gradient(
         90deg,
-        var(--strawberry) 0px, var(--strawberry) 54px,
-        var(--vanilla) 54px, var(--vanilla) 108px,
-        var(--cocoa) 108px, var(--cocoa) 162px
+        var(--strawberry) 0px,
+        var(--strawberry) 54px,
+        var(--vanilla) 54px,
+        var(--vanilla) 108px,
+        var(--cocoa) 108px,
+        var(--cocoa) 162px
       );
       background-attachment: fixed;
     }
@@ -50,20 +53,8 @@
       box-shadow: 0 4px 14px rgba(77, 34, 50, 0.24);
     }
 
-    .brand {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .nav-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .brand { font-family: 'Fredoka', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; }
+    .nav-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .btn-nav {
       background: rgba(255, 255, 255, 0.14);
@@ -90,7 +81,9 @@
       cursor: pointer;
     }
 
-    .awning { display: flex; width: 100%; height: 36px; overflow: hidden; }
+    .btn-primary:hover { background: #9c325c; }
+
+    .awning { display: flex; width: 100%; height: 36px; overflow: hidden; filter: drop-shadow(0 4px 6px rgba(77, 34, 50, 0.12)); }
     .scallop { flex: 1; border-radius: 0 0 999px 999px; }
     .scallop:nth-child(odd) { background: #f4a4c0; }
     .scallop:nth-child(even) { background: #ffffff; }
@@ -133,28 +126,55 @@
       overflow: hidden;
     }
 
+    .vitrine-shelf::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        transparent 8%,
+        rgba(255, 255, 255, 0.55) 8%,
+        rgba(255, 255, 255, 0.55) 15%,
+        transparent 15%,
+        transparent 18.5%,
+        rgba(255, 255, 255, 0.35) 18.5%,
+        rgba(255, 255, 255, 0.35) 22%,
+        transparent 22%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
     .shelf-items {
+      position: relative;
+      z-index: 4;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 24px;
-      padding: 26px 22px 24px;
+      padding: 26px 22px 22px;
       align-items: end;
     }
 
     .display-oc {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
+      transition: transform 0.2s ease;
     }
+
+    .display-oc:hover { transform: translateY(-5px); }
 
     .arch-frame {
       width: 100%;
       max-width: 240px;
       background: #ffffff;
       border-radius: 999px 999px 22px 22px;
-      padding: 7px 7px 14px;
+      padding: 7px 7px 12px;
+      box-shadow: 0 8px 18px rgba(77, 34, 50, 0.14);
       position: relative;
+      z-index: 2;
     }
 
     .arch-img {
@@ -170,72 +190,61 @@
       position: absolute;
       top: 14px;
       right: 12px;
-      background: rgba(255, 250, 240, 0.96);
+      z-index: 4;
+      background: rgba(255, 250, 240, 0.98);
       color: var(--burgundy);
       border: 2px solid #f2bdd0;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.74rem;
+      padding: 4px 11px;
+      font-size: 0.76rem;
       font-weight: 700;
+      box-shadow: 0 3px 8px rgba(77, 34, 50, 0.14);
     }
 
     .price-tag {
-      margin-top: -26px;
-      align-self: flex-start;
-      margin-left: 6px;
+      position: relative;
+      z-index: 10;
+      margin-top: -10px;
+      width: 100%;
+      max-width: 240px;
       background: #fffdf7;
       border: 2px solid #e7d8be;
       border-radius: 14px;
       padding: 8px 14px;
-      max-width: calc(100% - 16px);
+      box-shadow: 0 5px 12px rgba(77, 34, 50, 0.14);
     }
 
-    .tag-name { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; }
+    .tag-name { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: #3d1d28; line-height: 1.15; }
     .tag-sub { font-size: 0.85rem; color: #7b636c; margin-top: 2px; }
 
-    .counter-wood { height: 12px; background: linear-gradient(180deg, #e2b98f, var(--wood)); }
-    .counter-pink { height: 10px; background: var(--shelf-pink); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(40, 16, 24, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 40;
-      padding: 16px;
+    .shelf-shadow {
+      width: 82%;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(77, 34, 50, 0.28) 0%, transparent 72%);
     }
 
+    .counter-wood { height: 12px; background: linear-gradient(180deg, #e2b98f, var(--wood)); border-top: 2px solid rgba(255, 255, 255, 0.85); position: relative; z-index: 4; }
+    .counter-pink { height: 20px; background: var(--shelf-pink); position: relative; z-index: 4; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(38, 15, 24, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
 
-    .modal {
-      background: #fffaf4;
-      border-radius: 20px 20px 16px 16px;
-      width: min(520px, 100%);
-      max-height: 88vh;
-      overflow: auto;
-      padding: 16px;
-    }
+    .modal { background: var(--cream-card); border: 4px solid #fff; border-radius: 24px; max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: #f2dce3; color: var(--burgundy); border: none; width: 34px; height: 34px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .modal-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; }
 
-    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .close-btn { border: none; background: #f3d5df; color: var(--burgundy); border-radius: 999px; width: 34px; height: 34px; font-weight: 700; }
-    .modal-img { width: 100%; border-radius: 16px; margin-bottom: 10px; display: block; }
-    .treat-badge { display: inline-block; background: #ffe3ec; border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; font-weight: 700; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .tag { background: #fff; border: 1px solid #e7cbd4; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; }
+    .treat-badge { display: inline-block; background: #ffe3ec; color: var(--burgundy); border: 1px solid #f2bdd0; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+    .tag { background: #efe2d2; color: var(--burgundy); font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+
     .form-grid { display: grid; gap: 10px; }
-    .output-box { background: #fff; border: 2px dashed #e7cbd4; border-radius: 12px; padding: 10px; font-family: monospace; font-size: 0.82rem; white-space: pre-wrap; }
+    .output-box { background: #24141b; color: #ffe8f0; padding: 12px; border-radius: 12px; font-family: monospace; font-size: 0.82rem; white-space: pre-wrap; margin-top: 10px; }
 
     footer { text-align: center; margin-top: 44px; }
-    .footer-pill {
-      display: inline-block;
-      background: rgba(77, 34, 50, 0.92);
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-    }
+    .footer-pill { display: inline-block; background: rgba(77, 34, 50, 0.92); color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 0.86rem; }
   </style>
 </head>
 <body>
@@ -261,9 +270,7 @@
         <h1 class="section-title">In the display case</h1>
         <div class="controls">
           <input id="searchInput" class="input" type="text" placeholder="Search by name, friend, or treat" />
-          <select id="storyFilter" class="select">
-            <option value="all">All stories</option>
-          </select>
+          <select id="storyFilter" class="select"><option value="all">All stories</option></select>
           <select id="treatFilter" class="select">
             <option value="all">All treats</option>
             <option value="Drink">Drink</option>
@@ -278,12 +285,11 @@
           </select>
         </div>
       </section>
+
       <section id="shelves" class="shelves"></section>
     </main>
 
-    <footer>
-      <div class="footer-pill">Morty's Bakery · GitHub Pages Edition</div>
-    </footer>
+    <footer><div class="footer-pill">Morty's Bakery · GitHub Pages Edition</div></footer>
   </div>
 
   <div id="detailBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event, 'detailBackdrop')">
@@ -298,8 +304,8 @@
       </div>
       <div class="form-grid">
         <input id="gName" class="input" placeholder="Character name (e.g. Kofi OG)" />
-        <input id="gOwner" class="input" placeholder="Friend / Creator name" />
-        <input id="gStory" class="input" placeholder="Story (e.g. Main)" />
+        <input id="gOwner" class="input" placeholder="Friend / Creator name (e.g. Alex)" />
+        <input id="gStory" class="input" placeholder="Story label (optional)" />
         <input id="gTreat" class="input" placeholder="Linked treat (e.g. Candy Apple)" />
         <select id="gCategory" class="select">
           <option value="Drink">Drink</option>
@@ -313,10 +319,10 @@
           <option value="Sauce / Topping">Sauce / Topping</option>
         </select>
         <input id="gImage" class="input" placeholder="Image path or URL (e.g. ./images/KofiOG.png)" />
-        <input id="gTags" class="input" placeholder="Tags separated by commas" />
+        <input id="gTags" class="input" placeholder="Tags separated by commas (e.g. Mischievous, He/Him)" />
         <textarea id="gBio" class="textarea" rows="3" placeholder="Short bio..."></textarea>
-        <button class="btn-primary" type="button" onclick="generateJson()">Generate & Copy JSON</button>
-        <div id="gOutput" class="output-box">Fill out the fields, then paste the JSON into Characters.json.</div>
+        <button class="btn-primary" type="button" onclick="generateJson()">Add to Preview & Copy JSON</button>
+        <div id="gOutput" class="output-box">Fill out the fields above, then paste the JSON into Characters.json or send it in a GitHub Issue.</div>
       </div>
     </div>
   </div>
@@ -328,28 +334,50 @@
         <button class="close-btn" type="button" onclick="closeModal('infoBackdrop')">✕</button>
       </div>
       <p style="line-height: 1.6;">
-        1. Friends click <strong>+ Add a character</strong> to generate their JSON block.<br>
+        1. Friends click <strong>+ Add a character</strong> to preview and copy their JSON (or open a <strong>GitHub Issue</strong>).<br>
         2. Upload any new image to <code>images/</code> in GitHub.<br>
-        3. Paste the JSON entry inside <code>Characters.json</code>, then commit.
+        3. Paste the JSON into <code>Characters.json</code> and commit.
       </p>
     </div>
   </div>
 
   <script>
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+        <rect width="400" height="500" fill="#ffe3ec"/>
+        <circle cx="200" cy="195" r="78" fill="#f4a4c0"/>
+        <rect x="95" y="295" width="210" height="110" rx="55" fill="#f4a4c0"/>
+        <text x="200" y="455" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#4d2232">No Image</text>
+      </svg>
+    `);
+
     let characters = [];
     const SHELF_SIZE = 2;
-    const IMAGE_BASE = 'https://mortymeow.github.io/Morty-s-Bakery/';
 
-    function resolveImage(src) {
-      if (!src) return '';
-      if (/^https?:\/\//i.test(src)) return src;
-      return IMAGE_BASE + String(src).replace(/^\.\//, '');
+    function normalizeImagePath(src) {
+      if (!src) return FALLBACK_IMG;
+      const trimmed = String(src).trim();
+      if (/^(https?:\/\/|data:)/i.test(trimmed)) return trimmed;
+      return trimmed.startsWith("./") ? trimmed : "./" + trimmed.replace(/^\/+/, "");
+    }
+
+    function formatSubtitle(c) {
+      const parts = [];
+      if (c.story && String(c.story).trim().toLowerCase() !== "main") {
+        parts.push(String(c.story).trim());
+      }
+      if (c.owner && String(c.owner).trim()) {
+        parts.push("by " + String(c.owner).trim());
+      }
+      return parts.join(" · ");
     }
 
     async function loadCharacters() {
       try {
-        const res = await fetch(IMAGE_BASE + 'Characters.json?v=' + Date.now());
-        characters = await res.json();
+        const res = await fetch("./Characters.json?v=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        characters = Array.isArray(data) ? data : [];
       } catch (err) {
         characters = [];
       }
@@ -358,108 +386,107 @@
     }
 
     function populateStoryFilter() {
-      const select = document.getElementById('storyFilter');
-      const stories = [...new Set(characters.map(c => c.story).filter(Boolean))];
+      const select = document.getElementById("storyFilter");
+      const current = select.value;
+      const stories = [...new Set(
+        characters
+          .map(c => c.story)
+          .filter(s => s && String(s).trim().toLowerCase() !== "main")
+      )];
       select.innerHTML = '<option value="all">All stories</option>' +
-        stories.map(s => `<option value="\( {escapeHtml(s)}"> \){escapeHtml(s)}</option>`).join('');
+        stories.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      if ([...select.options].some(o => o.value === current)) select.value = current;
     }
 
     function getFilteredCharacters() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const story = document.getElementById('storyFilter').value;
-      const treatCat = document.getElementById('treatFilter').value;
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const story = document.getElementById("storyFilter").value;
+      const treatCat = document.getElementById("treatFilter").value;
+
       return characters.filter(c => {
-        const hay = `${c.name} ${c.owner || ''} ${c.story} ${c.treat}`.toLowerCase();
-        return (!q || hay.includes(q)) &&
-          (story === 'all' || c.story === story) &&
-          (treatCat === 'all' || c.treatCategory === treatCat);
+        const hay = `${c.name || ""} ${c.owner || ""} ${c.story || ""} ${c.treat || ""}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        const matchStory = story === "all" || c.story === story;
+        const matchTreat = treatCat === "all" || c.treatCategory === treatCat;
+        return matchQ && matchStory && matchTreat;
       });
     }
 
-function renderShelves() {
-      const container = document.getElementById('shelves');
+    function renderShelves() {
+      const container = document.getElementById("shelves");
       const filtered = getFilteredCharacters();
+
       if (!filtered.length) {
-        container.innerHTML = '<div class="header-box" style="text-align:center;">No characters match that filter yet.</div>';
+        container.innerHTML = `<div class="header-box" style="text-align:center;">No characters loaded yet (check <code>Characters.json</code> or click <strong>+ Add a character</strong>).</div>`;
         return;
       }
+
       const shelfSize = window.innerWidth >= 820 ? 3 : SHELF_SIZE;
       const rows = [];
       for (let i = 0; i < filtered.length; i += shelfSize) rows.push(filtered.slice(i, i + shelfSize));
-      let html = '';
-      for (let r = 0; r < rows.length; r++) {
-        const row = rows[r];
-        html += '<div class="vitrine-shelf"><div class="shelf-items">';
-        for (let n = 0; n < row.length; n++) {
-          const c = row[n];
-          html += '<article class="display-oc" onclick="openDetail(\'' + escapeAttr(c.id) + '\')">';
-          html += '<div class="arch-frame">';
-          html += '<span class="treat-ribbon">' + escapeHtml(c.treat || 'House Special') + '</span>';
-          html += '<img class="arch-img" src="' + escapeAttr(resolveImage(c.image)) + '" alt="' + escapeAttr(c.name) + '" />';
-          html += '</div>';
-          html += '<div class="price-tag"><div class="tag-name">' + escapeHtml(c.name) + '</div>';
-          html += '<div class="tag-sub">' + escapeHtml([c.story, c.owner ? 'by ' + c.owner : ''].filter(Boolean).join(' · ')) + '</div></div>';
-          html += '</article>';
-        }
-        html += '</div><div class="counter-wood"></div><div class="counter-pink"></div></div>';
-      }
-      container.innerHTML = html;
+
+      container.innerHTML = rows.map(row => `
+        <div class="vitrine-shelf">
+          <div class="shelf-items">
+            ${row.map(c => {
+              const sub = formatSubtitle(c);
+              return `
+                <article class="display-oc" onclick="openDetail('${escapeAttr(c.id)}')">
+                  <div class="arch-frame">
+                    <span class="treat-ribbon">${escapeHtml(c.treat || "House Special")}</span>
+                    <img class="arch-img" src="${escapeAttr(normalizeImagePath(c.image))}" alt="${escapeAttr(c.name || "OC")}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+                  </div>
+                  <div class="price-tag">
+                    <div class="tag-name">${escapeHtml(c.name || "Unnamed")}</div>
+                    ${sub ? `<div class="tag-sub">${escapeHtml(sub)}</div>` : ""}
+                  </div>
+                  <div class="shelf-shadow" aria-hidden="true"></div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+          <div class="counter-wood"></div>
+          <div class="counter-pink"></div>
+        </div>
+      `).join("");
     }
 
     function openDetail(id) {
       const c = characters.find(item => item.id === id);
       if (!c) return;
-      let tagsHtml = '';
-      const tags = c.tags || [];
-      for (let i = 0; i < tags.length; i++) {
-        tagsHtml += '<span class="tag">' + escapeHtml(tags[i]) + '</span>';
-      }
-      let html = '';
-      html += '<div class="modal-top">';
-      html += '<h2 style="font-family: Fredoka, sans-serif;">' + escapeHtml(c.name) + '</h2>';
-      html += '<button class="close-btn" type="button" onclick="closeModal(\'detailBackdrop\')">✕</button>';
-      html += '</div>';
-      html += '<img class="modal-img" src="' + escapeAttr(resolveImage(c.image)) + '" alt="' + escapeAttr(c.name) + '" />';
-      html += '<div class="treat-badge">' + escapeHtml(c.treatCategory || 'Treat') + ': ' + escapeHtml(c.treat || '—') + '</div>';
-      html += '<div class="tags">' + tagsHtml + '</div>';
-      html += '<p style="margin-bottom: 12px; line-height: 1.55;">' + escapeHtml(c.bio || '') + '</p>';
-      html += '<p><strong>Creator:</strong> ' + escapeHtml(c.owner || 'MortyMeow') + '</p>';
-      html += '<p><strong>Story:</strong> ' + escapeHtml(c.story || '—') + '</p>';
-      html += '<p><strong>Age:</strong> ' + escapeHtml(c.age || '—') + ' · <strong>Status:</strong> ' + escapeHtml(c.status || '—') + '</p>';
-      document.getElementById('detailModal').innerHTML = html;
-      document.getElementById('detailBackdrop').classList.add('open');
+      const tagsHtml = (c.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+      document.getElementById("detailModal").innerHTML = `
+        <div class="modal-top">
+          <h2 style="font-family: 'Fredoka', sans-serif;">${escapeHtml(c.name)}</h2>
+          <button class="close-btn" type="button" onclick="closeModal('detailBackdrop')">✕</button>
+        </div>
+        <img class="modal-img" src="${escapeAttr(normalizeImagePath(c.image))}" alt="${escapeAttr(c.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';" />
+        <div class="treat-badge">${escapeHtml(c.treatCategory || "Treat")}: ${escapeHtml(c.treat || "—")}</div>
+        <div class="tags">${tagsHtml}</div>
+        <p style="margin-bottom: 12px; line-height: 1.55;">${escapeHtml(c.bio || "")}</p>
+        <p><strong>Creator:</strong> ${escapeHtml(c.owner || "MortyMeow")}</p>
+        ${c.story && String(c.story).trim().toLowerCase() !== "main" ? `<p><strong>Story:</strong> ${escapeHtml(c.story)}</p>` : ""}
+        <p><strong>Age:</strong> ${escapeHtml(c.age || "—")} · <strong>Status:</strong> ${escapeHtml(c.status || "—")}</p>
+      `;
+      document.getElementById("detailBackdrop").classList.add("open");
     }
 
     function generateJson() {
-      const name = document.getElementById('gName').value.trim() || 'New OC';
+      const name = document.getElementById("gName").value.trim() || "New OC";
+      const story = document.getElementById("gStory").value.trim();
       const entry = {
-        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4),
         name,
-        owner: document.getElementById('gOwner').value.trim() || '',
-        story: document.getElementById('gStory').value.trim() || 'Main',
-        treat: document.getElementById('gTreat').value.trim() || 'Candy Apple',
-        treatCategory: document.getElementById('gCategory').value,
-        image: document.getElementById('gImage').value.trim() || './images/oc.png',
-        tags: document.getElementById('gTags').value.split(',').map(t => t.trim()).filter(Boolean),
-        bio: document.getElementById('gBio').value.trim()
+        owner: document.getElementById("gOwner").value.trim() || "",
+        story,
+        treat: document.getElementById("gTreat").value.trim() || "Candy Apple",
+        treatCategory: document.getElementById("gCategory").value,
+        image: normalizeImagePath(document.getElementById("gImage").value.trim() || "./images/KofiOG.png"),
+        tags: document.getElementById("gTags").value.split(",").map(s => s.trim()).filter(Boolean),
+        bio: document.getElementById("gBio").value.trim() || "",
+        age: "—",
+        status: "Alive",
+        affiliation: story || "—"
       };
-      document.getElementById('gOutput').textContent = JSON.stringify(entry, null, 2);
-    }
 
-    function openGenerator() { document.getElementById('genBackdrop').classList.add('open'); }
-    function openHowTo() { document.getElementById('infoBackdrop').classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function closeOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
-
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-    function escapeAttr(value) { return escapeHtml(value).replace(/'/g, '&#39;'); }
-
-    document.getElementById('searchInput').addEventListener('input', renderShelves);
-    document.getElementById('storyFilter').addEventListener('change', renderShelves);
-    document.getElementById('treatFilter').addEventListener('change', renderShelves);
-    loadCharacters();
-  </script>
-</body>
-</html>
+      charact
