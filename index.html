@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morty's Bakery — OC Display Case</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --strawberry: #f6b6cc;
+      --vanilla: #fbf4cf;
+      --cocoa: #8d6352;
+      --burgundy: #4d2232;
+      --berry: #b53f6e;
+      --cream-card: #fffaf0;
+      --case-bg: #fbf5de;
+      --wood: #d8a77b;
+      --shelf-pink: #f4a4c0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      color: var(--burgundy);
+      min-height: 100vh;
+      padding-bottom: 72px;
+      background-color: var(--vanilla);
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--strawberry) 0px,
+        var(--strawberry) 54px,
+        var(--vanilla) 54px,
+        var(--vanilla) 108px,
+        var(--cocoa) 108px,
+        var(--cocoa) 162px
+      );
+      background-attachment: fixed;
+    }
+
+    .page-veil {
+      min-height: 100vh;
+      background: rgba(255, 248, 250, 0.28);
+    }
+
+    .navbar {
+      background: var(--burgundy);
+      color: #fff;
+      padding: 16px 20px 14px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(77, 34, 50, 0.24);
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--berry);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #9c325c;
+    }
+
+    .awning {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      overflow: hidden;
+      filter: drop-shadow(0 4px 6px rgba(77, 34, 50, 0.12));
+    }
+
+    .scallop {
+      flex: 1;
+      border-radius: 0 0 999px 999px;
+    }
+
+    .scallop:nth-child(odd) { background: #f4a4c0; }
+    .scallop:nth-child(even) { background: #ffffff; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 0;
+    }
+
+    .header-box {
+      background: rgba(255, 250, 240, 0.95);
+      border: 3px solid #fff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px rgba(77, 34, 50, 0.14);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid #e7cbd4;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--burgundy);
+    }
+
+    .controls .input,
+    .controls .select {
+      flex: 1;
+      min-width: 165px;
+    }
+
+    /* Glass Display Case Shelves */
+    .shelves {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .vitrine-shelf {
+      position: relative;
+      background: linear-gradient(180deg, #fffef4 0%, var(--case-bg) 100%);
+      border: 6px solid #ffffff;
+      border-radius: 24px;
+      box-shadow:
+        0 12px 24px rgba(77, 34, 50, 0.16),
+        inset 0 10px 18px rgba(77, 34, 50, 0.06);
+      overflow: hidden;
+    }
+
+    /* Diagonal glass reflections across the display window */
+    .vitrine-shelf::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        transparent 8%,
+        rgba(255, 255, 255, 0.62) 8%,
+        rgba(255, 255, 255, 0.62) 15%,
+        transparent 15%,
+        transparent 18.5%,
+        rgba(255, 255, 255, 0.42) 18.5%,
+        rgba(255, 255, 255, 0.42) 22%,
+        transparent 22%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle top glass glare highlight */
+    .vitrine-shelf::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .shelf-items {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+      padding: 26px 22px 24px;
+      align-items: end;
+    }
+
+    .display-oc {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .display-oc:hover {
+      transform: translateY(-5px);
+    }
+
+    .arch-frame {
+      width: 100%;
+      max-width: 240px;
+      background: #ffffff;
+      border-radius: 999px 999px 22px 22px;
+      padding: 7px 7px 14px;
+      box-shadow: 0 8px 18px rgba(77, 34, 50, 0.14);
+      position: relative;
+    }
+
+    .arch-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 999px 999px 16px 16px;
+      background: #f5e2e8;
+      display: block;
+    }
+
+    .treat-ribbon {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      background: rgba(255, 250, 240, 0.96);
+      color: var(--burgundy);
+      border: 2px solid #f2bdd0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(77, 34, 50, 0.12);
+    }
+
+    .price-tag {
+      position: relative;
+      z-index: 5;
+      margin-top: -26px;
+      align-self: flex-start;
+      margin-left: 6px;
+      background: #fffdf7;
+      border: 2px solid #e7d8be;
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: 0 5px 12px rgba(77, 34, 50, 0.14);
+      max-width: calc(100% - 16px);
+    }
+
+    .tag-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      color: #3d1d28;
+      line-height: 1.15;
+    }
+
+    .tag-sub {
+      font-size: 0.85rem;
+      color: #7b636c;
+      margin-top: 2px;
+    }
+
+    /* Shadow cast onto the glass shelf beneath each OC */
+    .shelf-shadow {
+      width: 82%;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(77, 34, 50, 0.28) 0%, transparent 72%);
+    }
+
+    /* Bakery display counter trim */
+    .counter-wood {
+      height: 12px;
+      background: linear-gradient(180deg, #e2b98f, var(--wood));
+      border-top: 2px solid rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 4;
+    }
+
+    .counter-pink {
+      height: 20px;
+      background: var(--shelf-pink);
+      position: relative;
+      z-index: 4;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 15, 24, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--cream-card);
+      border: 4px solid #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f2dce3;
+      color: var(--burgundy);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .treat-badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: var(--burgundy);
+      border: 1px solid #f2bdd0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .tag {
+      background: #efe2d2;
+      color: var(--burgundy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .output-box {
+      background: #24141b;
+      color: #ffe8f0;
+      padding: 12px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+    }
+
+    .footer-pill {
+      display: inline-block;
+      background: rgba(77, 34, 50, 0.92);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-veil">
+    <header class="navbar">
+      <div class="brand">Morty's Bakery</div>
+      <div class="nav-actions">
+        <a class="btn-nav" href="https://github.com/MortyMeow/Morty-s-Bakery/issues/new" target="_blank" rel="noopener">Submit via GitHub Issue</a>
+        <button class="btn-nav" type="button" onclick="openHowTo()">How to update</button>
+        <button class="btn-primary" type="button" onclick="openGenerator()">+ Add a character</button>
+      </div>
+    </header>
+
+    <div class="awning" aria-hidden="true">
+      <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+      <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+      <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+      <div class="scallop"></div><div class="scallop"></div><div class="scallop"></div>
+    </div>
+
+    <main class="container">
+      <section class="header-box">
+        <h1 class="section-title">In the display case</h1>
+        <div class="controls">
+          <input id="searchInput" class="input" type="text" placeholder="Search by name, friend, or treat" />
+          <select id="storyFilter" class="select">
+            <option value="all">All stories</option>
+          </select>
+          <select id="treatFilter" class="select">
+            <option value="all">All treats</option>
+            <option value="Drink">Drink</option>
+            <option value="Pastry">Pastry</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Food">Food</option>
+            <option value="Candy">Candy</option>
+            <option value="Snack">Snack</option>
+            <option value="Ice Cream / Frozen">Ice Cream / Frozen</option>
+            <option value="Baked Good / Bread">Baked Good / Bread</option>
+            <option value="Sauce / Topping">Sauce / Topping</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="shelves" class="shelves"></section>
+    </main>
+
+    <footer>
+      <div class="footer-pill">Morty's Bakery · GitHub Pages Edition</div>
+    </footer>
+  </div>
+
+  <!-- Character Detail Modal -->
+  <div id="detailBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event, 'detailBackdrop')">
+    <div class="modal" id="detailModal"></div>
+  </div>
+
+  <!-- Character JSON Generator Modal -->
+  <div id="genBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event, 'genBackdrop')">
+    <div class="modal">
+      <div class="modal-top">
+        <h2 style="font-family: 'Fredoka', sans-serif;">Create Character JSON</h2>
+        <button class="close-btn" type="button" onclick="closeModal('genBackdrop')">✕</button>
+      </div>
+      <div class="form-grid">
+        <input id="gName" class="input" placeholder="Character name (e.g. Kofi OG)" />
+        <input id="gOwner" class="input" placeholder="Friend / Creator name (e.g. Alex)" />
+        <input id="gStory" class="input" placeholder="Story (e.g. Main)" />
+        <input id="gTreat" class="input" placeholder="Linked treat (e.g. Candy Apple)" />
+        <select id="gCategory" class="select">
+          <option value="Drink">Drink</option>
+          <option value="Pastry">Pastry</option>
+          <option value="Dessert">Dessert</option>
+          <option value="Food">Food</option>
+          <option value="Candy">Candy</option>
+          <option value="Snack">Snack</option>
+          <option value="Ice Cream / Frozen">Ice Cream / Frozen</option>
+          <option value="Baked Good / Bread">Baked Good / Bread</option>
+          <option value="Sauce / Topping">Sauce / Topping</option>
+        </select>
+        <input id="gImage" class="input" placeholder="Image path or URL (e.g. ./images/KofiOG.png)" />
+        <input id="gTags" class="input" placeholder="Tags separated by commas (e.g. Mischievous, He/Him)" />
+        <textarea id="gBio" class="textarea" rows="3" placeholder="Short bio..."></textarea>
+        <button class="btn-primary" type="button" onclick="generateJson()">Generate & Copy JSON</button>
+        <div id="gOutput" class="output-box">Fill out the fields above, then paste the JSON into Characters.json or send it in a GitHub Issue.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How-to Modal -->
+  <div id="infoBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event, 'infoBackdrop')">
+    <div class="modal">
+      <div class="modal-top">
+        <h2 style="font-family: 'Fredoka', sans-serif;">Friend Submissions on GitHub</h2>
+        <button class="close-btn" type="button" onclick="closeModal('infoBackdrop')">✕</button>
+      </div>
+      <p style="line-height: 1.6;">
+        1. Friends click <strong>+ Add a character</strong> to generate their JSON block (or open a <strong>GitHub Issue</strong> with their OC image).<br>
+        2. Upload any new image to <code>images/</code> in GitHub.<br>
+        3. Paste the JSON entry inside <code>Characters.json</code> between <code>[</code> and <code>]</code> (separated by commas), then commit.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let characters = [];
+    const SHELF_SIZE = 2; // 2 per shelf on mobile/tablet so it feels like a tall bakery case; adjust to 3 if desired
+
+    async function loadCharacters() {
+      try {
+        const res = await fetch('./Characters.json?v=' + Date.now());
+        characters = await res.json();
+      } catch (err) {
+        characters = [];
+      }
+      populateStoryFilter();
+      renderShelves();
+    }
+
+    function populateStoryFilter() {
+      const select = document.getElementById('storyFilter');
+      const stories = [...new Set(characters.map(c => c.story).filter(Boolean))];
+      select.innerHTML = '<option value="all">All stories</option>' +
+        stories.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+    }
+
+    function getFilteredCharacters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const story = document.getElementById('storyFilter').value;
+      const treatCat = document.getElementById('treatFilter').value;
+
+      return characters.filter(c => {
+        const hay = `${c.name} ${c.owner || ''} ${c.story} ${c.treat}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        const matchStory = story === 'all' || c.story === story;
+        const matchTreat = treatCat === 'all' || c.treatCategory === treatCat;
+        return matchQ && matchStory && matchTreat;
+      });
+    }
+
+    function renderShelves() {
+      const container = document.getElementById('shelves');
+      const filtered = getFilteredCharacters();
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="header-box" style="text-align:center;">
+            No characters match that filter yet.
+          </div>`;
+        return;
+      }
+
+      const shelfSize = window.innerWidth >= 820 ? 3 : SHELF_SIZE;
+      const rows = [];
+      for (let i = 0; i < filtered.length; i += shelfSize) {
+        rows.push(filtered.slice(i, i + shelfSize));
+      }
+
+      container.innerHTML = rows.map(row => `
+        <div class="vitrine-shelf">
+          <div class="shelf-items">
+            ${row.map(c => `
+              <article class="display-oc" onclick="openDetail('${escapeAttr(c.id)}')">
+                <div class="arch-frame">
+                  <span class="treat-ribbon">${escapeHtml(c.treat || 'House Special')}</span>
+                  <img
+                    class="arch-img"
+                    src="${escapeAttr(c.image)}"
+                    alt="${escapeAttr(c.name)}"
+                    onerror="this.src='https://placehold.co/400x500/ffe3ec/4d2232?text=No+Image'"
+                  />
+                </div>
+                <div class="price-tag">
+                  <div class="tag-name">${escapeHtml(c.name)}</div>
+                  <div class="tag-sub">${escapeHtml([c.story, c.owner ? 'by ' + c.owner : ''].filter(Boolean).join(' · '))}</div>
+                </div>
+                <div class="shelf-shadow" aria-hidden="true"></div>
+              </article>
+            `).join('')}
+          </div>
+          <div class="counter-wood"></div>
+          <div class="counter-pink"></div>
+        </div>
+      `).join('');
+    }
+
+    function openDetail(id) {
+      const c = characters.find(item => item.id === id);
+      if (!c) return;
+
+      const tagsHtml = (c.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+      document.getElementById('detailModal').innerHTML = `
+        <div class="modal-top">
+          <h2 style="font-family: 'Fredoka', sans-serif;">${escapeHtml(c.name)}</h2>
+          <button class="close-btn" type="button" onclick="closeModal('detailBackdrop')">✕</button>
+        </div>
+        <img class="modal-img" src="${escapeAttr(c.image)}" alt="${escapeAttr(c.name)}" onerror="this.src='https://placehold.co/600x360/ffe3ec/4d2232?text=No+Image'" />
+        <div class="treat-badge">${escapeHtml(c.treatCategory || 'Treat')}: ${escapeHtml(c.treat || '—')}</div>
+        <div class="tags">${tagsHtml}</div>
+        <p style="margin-bottom: 12px; line-height: 1.55;">${escapeHtml(c.bio || '')}</p>
+        <p><strong>Creator:</strong> ${escapeHtml(c.owner || 'MortyMeow')}</p>
+        <p><strong>Story:</strong> ${escapeHtml(c.story || '—')}</p>
+        <p><strong>Age:</strong> ${escapeHtml(c.age || '—')} · <strong>Status:</strong> ${escapeHtml(c.status || '—')}</p>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+    }
+
+    function generateJson() {
+      const name = document.getElementById('gName').value.trim() || 'New OC';
+      const entry = {
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        name,
+        owner: document.getElementById('gOwner').value.trim() || '',
+        story: document.getElementById('gStory').value.trim() || 'Main',
+        treat: document.getElementById('gTreat').value.trim() || 'Candy Apple',
+        treatCategory: document.getElementById('gCategory').value,
+        image: document.getElementById('gImage').value.trim() || './images/oc.png',
+        tags: document.getElementById('
