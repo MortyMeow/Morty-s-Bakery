@@ -376,7 +376,7 @@
       });
     }
 
-    function renderShelves() {
+function renderShelves() {
       const container = document.getElementById('shelves');
       const filtered = getFilteredCharacters();
       if (!filtered.length) {
@@ -386,45 +386,47 @@
       const shelfSize = window.innerWidth >= 820 ? 3 : SHELF_SIZE;
       const rows = [];
       for (let i = 0; i < filtered.length; i += shelfSize) rows.push(filtered.slice(i, i + shelfSize));
-      container.innerHTML = rows.map(row => `
-        <div class="vitrine-shelf">
-          <div class="shelf-items">
-            ${row.map(c => `
-              <article class="display-oc" onclick="openDetail('${escapeAttr(c.id)}')">
-                <div class="arch-frame">
-                  <span class="treat-ribbon">${escapeHtml(c.treat || 'House Special')}</span>
-                  <img class="arch-img" src="\( {escapeAttr(resolveImage(c.image))}" alt=" \){escapeAttr(c.name)}" />
-                </div>
-                <div class="price-tag">
-                  <div class="tag-name">${escapeHtml(c.name)}</div>
-                  <div class="tag-sub">${escapeHtml([c.story, c.owner ? 'by ' + c.owner : ''].filter(Boolean).join(' · '))}</div>
-                </div>
-              </article>
-            `).join('')}
-          </div>
-          <div class="counter-wood"></div>
-          <div class="counter-pink"></div>
-        </div>
-      `).join('');
+      let html = '';
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r];
+        html += '<div class="vitrine-shelf"><div class="shelf-items">';
+        for (let n = 0; n < row.length; n++) {
+          const c = row[n];
+          html += '<article class="display-oc" onclick="openDetail(\'' + escapeAttr(c.id) + '\')">';
+          html += '<div class="arch-frame">';
+          html += '<span class="treat-ribbon">' + escapeHtml(c.treat || 'House Special') + '</span>';
+          html += '<img class="arch-img" src="' + escapeAttr(resolveImage(c.image)) + '" alt="' + escapeAttr(c.name) + '" />';
+          html += '</div>';
+          html += '<div class="price-tag"><div class="tag-name">' + escapeHtml(c.name) + '</div>';
+          html += '<div class="tag-sub">' + escapeHtml([c.story, c.owner ? 'by ' + c.owner : ''].filter(Boolean).join(' · ')) + '</div></div>';
+          html += '</article>';
+        }
+        html += '</div><div class="counter-wood"></div><div class="counter-pink"></div></div>';
+      }
+      container.innerHTML = html;
     }
 
     function openDetail(id) {
       const c = characters.find(item => item.id === id);
       if (!c) return;
-      const tagsHtml = (c.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
-      document.getElementById('detailModal').innerHTML = `
-        <div class="modal-top">
-          <h2 style="font-family: 'Fredoka', sans-serif;">${escapeHtml(c.name)}</h2>
-          <button class="close-btn" type="button" onclick="closeModal('detailBackdrop')">✕</button>
-        </div>
-        <img class="modal-img" src="\( {escapeAttr(resolveImage(c.image))}" alt=" \){escapeAttr(c.name)}" />
-        <div class="treat-badge">${escapeHtml(c.treatCategory || 'Treat')}: ${escapeHtml(c.treat || '—')}</div>
-        <div class="tags">${tagsHtml}</div>
-        <p style="margin-bottom: 12px; line-height: 1.55;">${escapeHtml(c.bio || '')}</p>
-        <p><strong>Creator:</strong> ${escapeHtml(c.owner || 'MortyMeow')}</p>
-        <p><strong>Story:</strong> ${escapeHtml(c.story || '—')}</p>
-        <p><strong>Age:</strong> ${escapeHtml(c.age || '—')} · <strong>Status:</strong> ${escapeHtml(c.status || '—')}</p>
-      `;
+      let tagsHtml = '';
+      const tags = c.tags || [];
+      for (let i = 0; i < tags.length; i++) {
+        tagsHtml += '<span class="tag">' + escapeHtml(tags[i]) + '</span>';
+      }
+      let html = '';
+      html += '<div class="modal-top">';
+      html += '<h2 style="font-family: Fredoka, sans-serif;">' + escapeHtml(c.name) + '</h2>';
+      html += '<button class="close-btn" type="button" onclick="closeModal(\'detailBackdrop\')">✕</button>';
+      html += '</div>';
+      html += '<img class="modal-img" src="' + escapeAttr(resolveImage(c.image)) + '" alt="' + escapeAttr(c.name) + '" />';
+      html += '<div class="treat-badge">' + escapeHtml(c.treatCategory || 'Treat') + ': ' + escapeHtml(c.treat || '—') + '</div>';
+      html += '<div class="tags">' + tagsHtml + '</div>';
+      html += '<p style="margin-bottom: 12px; line-height: 1.55;">' + escapeHtml(c.bio || '') + '</p>';
+      html += '<p><strong>Creator:</strong> ' + escapeHtml(c.owner || 'MortyMeow') + '</p>';
+      html += '<p><strong>Story:</strong> ' + escapeHtml(c.story || '—') + '</p>';
+      html += '<p><strong>Age:</strong> ' + escapeHtml(c.age || '—') + ' · <strong>Status:</strong> ' + escapeHtml(c.status || '—') + '</p>';
+      document.getElementById('detailModal').innerHTML = html;
       document.getElementById('detailBackdrop').classList.add('open');
     }
 
