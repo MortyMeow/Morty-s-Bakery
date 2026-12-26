@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -489,4 +490,34 @@
         affiliation: story || "—"
       };
 
-      charact
+     characters.push(entry);
+      populateStoryFilter();
+      renderShelves();
+
+      const fullArrayText = JSON.stringify(characters, null, 2);
+      document.getElementById("gOutput").textContent =
+        "Added to live preview! Copy this into Characters.json to save permanently:\n\n" + fullArrayText;
+      navigator.clipboard?.writeText(fullArrayText).catch(() => {});
+    }
+
+    function openGenerator() { document.getElementById("genBackdrop").classList.add("open"); }
+    function openHowTo() { document.getElementById("infoBackdrop").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    document.getElementById("searchInput").addEventListener("input", renderShelves);
+    document.getElementById("storyFilter").addEventListener("change", renderShelves);
+    document.getElementById("treatFilter").addEventListener("change", renderShelves);
+    window.addEventListener("resize", renderShelves);
+
+    loadCharacters();
+  </script>
+</body>
+</html>
