@@ -1,0 +1,15 @@
+[
+  {
+    "id": "kofi-og",
+    "name": "Kofi OG",
+    "story": "Main",
+    "treat": "Candy Apple",
+    "treatCategory": "Dessert",
+    "image": "./images/KofiOG.png",
+    "tags": ["Mischievous", "Easy-Going", "Immortal", "He/Him"],
+    "bio": "Mischievous, detached, and hard to read—though not evil, just rarely bothered. Always smiling and easy-going, he only truly loves his husband Ren and cares a little about his daughter and sons. Whenever he dies, his corpse vanishes out of sight and he pops up instantly behind someone like a cartoon.",
+    "age": "Ageless",
+    "status": "Immortal",
+    "affiliation": "Ren & Family"
+  }
+]
